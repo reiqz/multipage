@@ -1,0 +1,101 @@
+/* TodoList Container Styles */
+.todo-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* TodoList Filters Styles */
+.todo-filters-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.add-todo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* TodoList Table Styles */
+.table {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.table thead th {
+    background-color: #343a40;
+    color: white;
+    border: none;
+}
+.table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* TodoList Buttons Styles */
+.btn {
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+.btn-outline-primary {
+    border-color: #007bff;
+    color: #007bff;
+}
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    color: white;
+}
+.todo-space {
+    margin: 0 0.5rem;
+    width: 80px;
+}
+
+/* TodoList Forms Styles */
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease;
+}
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+.form-select {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+}

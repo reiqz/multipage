@@ -1,0 +1,18 @@
+.home-container {
+    color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    height: 600px;
+    text-align: center;
+    background-image: url(background.jpg);
+    background-position: auto;
+    background-size: 50%;
+    max-width: 1000px;
+    max-width: 900px;
+  margin: 0 auto; 
+}

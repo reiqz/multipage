@@ -1,0 +1,79 @@
+
+
+
+.temperatures-container {
+  border: 2px solid black;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 10px auto;
+  width: 650px;
+  background-color: #f9f9f9;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.temperatures-title {
+  text-align: center;
+  color: darkblue;
+  font-weight: bold;
+  font-size: 1.6rem;
+}
+
+.temperatures-container h3 {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.badge {
+  font-size: 1rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.temperatures-variables {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.variable-card {
+  background-color: #d3d3d3;
+  border: 1px solid black;
+  border-radius: 10px;
+  width: 200px;
+  padding: 10px 15px;
+  text-align: center;
+}
+
+.variable-card h3 {
+  color: darkblue;
+  margin-bottom: 10px;
+}
+
+.var-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+}
+
+.btn {
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: auto;
+  width: 98px;
+  height: 35px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn.red {
+  background-color: #c0392b;
+}
+
+.btn.green {
+  background-color: #1e8449;
+}

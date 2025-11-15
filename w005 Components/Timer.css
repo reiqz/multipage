@@ -1,0 +1,35 @@
+.timer-box {
+    width: 300px;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #ddd;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.timer-title {
+    color: darkblue;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.timer-display {
+    width: 100%;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+    border: 2px solid #aaa;
+    border-radius: 6px;
+    padding: 5px;
+    background-color: white;
+}
+
+.timer-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    margin-top: 8px;
+}
