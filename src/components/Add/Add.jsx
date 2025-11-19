@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Variable from "../Variable";
+import Variable from "../Variable/Variable";
 
 import './Add.css'
 function Add({ aVlue, bValue }) {

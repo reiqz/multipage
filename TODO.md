@@ -1,7 +1,6 @@
-# TODO: Create Cart and Product Pages
+# TodoList Button Fixes and Improvements
 
-- [x] Create src/pages/Product/Product.jsx (basic product page component)
-- [x] Create src/pages/Product/Product.css (styling for Product page)
-- [x] Create src/pages/Cart/Cart.jsx (basic cart page component)
-- [x] Create src/pages/Cart/Cart.css (styling for Cart page)
-- [x] Update App.jsx to import Product and Cart components
+## Tasks
+- [x] Fix pagination button onClick logic in TodoList.jsx to prevent bugs
+- [x] Enhance button styles in TodoList.css for better appearance (gradients, shadows, animations)
+- [x] Test the changes by running the app

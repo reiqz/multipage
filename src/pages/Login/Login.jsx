@@ -27,7 +27,7 @@ function Login( { setToken, setRole} ) {
                 style={{textAlign:'center'}}
                 ref={passRef}
             />
-            <button className='btn btn-success mt-3'onClick={ () => {
+            <button className='btn btn-success mt-3' onClick={ () => {
                 const user = userRef.current.value.trim()
                 const pass = passRef.current.value.trim()
                 userRef.current.value = ''
@@ -40,7 +40,7 @@ function Login( { setToken, setRole} ) {
                     setToken(userInfo.token)
                     setRole(userInfo.role)
                 }
-            }}>Login</button>
+            }}> Login </button>
         </div>);
 }
 

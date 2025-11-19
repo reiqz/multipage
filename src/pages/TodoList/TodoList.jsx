@@ -92,8 +92,8 @@ function TodoList() {
                 <div className='filter-section'>
                     <div className="form-check form-switch">
                         <input className="form-check-input" type="checkbox" role="switch" id="switchCheckChecked"
-                            //  checked
-                            onClick={(e) => { setOnlyWaiting(e.target.checked) }}
+                            checked={onlyWaiting}
+                            onChange={(e) => { setOnlyWaiting(e.target.checked) }}
                         />
 
                         <label className="form-check-label" htmlFor="switchCheckChecked">
@@ -101,7 +101,7 @@ function TodoList() {
                         </label>
                     </div>
                     <select className="form-select" aria-label="Default select example" defaultValue={5} style={{ width: '200px' }}
-                        onChange={(e) => { setItemPerPage(e.target.value) }}
+                        onChange={(e) => { setItemPerPage(Number(e.target.value)) }}
                     >
                         <option value={5} selected>5 items per page</option>
                         <option value={10}>10 items per page</option>
@@ -158,12 +158,12 @@ function TodoList() {
 
 
             {/* pages control */}
-            <div>
-                <button className='btn btn-outline-primary todo-space' onClick={() => { setCurPage(1) }} disabled={curPage === 1}>First</button>
-                <button className='btn btn-outline-primary todo-space' onClick={() => { curPage > 1 && setCurPage(curPage - 1) }} disabled={curPage === 1}>Previous</button>
-                <span className='todo-space'>{curPage}&nbsp;/&nbsp;{numPages}</span>
-                <button className='btn btn-outline-primary todo-space' onClick={() => { curPage < numPages && setCurPage(curPage + 1) }} disabled={curPage === numPages}>Next</button>
-                <button className='btn btn-outline-primary todo-space' onClick={() => { setCurPage(numPages) }} disabled={curPage === numPages}>Last</button>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem' }}>
+                <button className='btn btn-outline-primary' onClick={() => setCurPage(1)} disabled={curPage === 1}>First</button>
+                <button className='btn btn-outline-primary' onClick={() => { if (curPage > 1) setCurPage(curPage - 1) }} disabled={curPage === 1}>Previous</button>
+                <span>{curPage}&nbsp;/&nbsp;{numPages}</span>
+                <button className='btn btn-outline-primary' onClick={() => { if (curPage < numPages) setCurPage(curPage + 1) }} disabled={curPage === numPages}>Next</button>
+                <button className='btn btn-outline-primary' onClick={() => setCurPage(numPages)} disabled={curPage === numPages}>Last</button>
             </div>
 
             {/* Modal */}

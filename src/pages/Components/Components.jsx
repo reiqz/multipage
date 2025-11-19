@@ -1,12 +1,11 @@
 import { useState } from "react"
 import './Components.css'
 
-import RadixCounter from "../../../w005 Components/RadixCounter"
-import Value from "../../../w005 Components/Value"
-import Add from "../../../w005 Components/Add/Add"
-import Adder from "../../../w005 Components/Adder"
-import Timer from "../../../w005 Components/Timer"
-import Temperatures from "../../../w005 Components/Temperatures/Temperatures"
+import Variable from "../../components/Variable/Variable"
+import Add from "../../components/Add/Add"
+import Adder from "../../components/Adder/Adder"
+import Timer from "../../components/Timer/Timer"
+import Temperatures from "../../components/Temperatures/Temperatures"
 const Components = () => {
 
   const [counter, setCounter] = useState(0)
@@ -18,7 +17,7 @@ const Components = () => {
       </h1>
 
       <div className="left">
-        <Value name={'COUNTER'} value={counter} setValue={setCounter} />
+        <Variable name={'COUNTER'} value={counter} setValue={setCounter} />
         <Timer />
       </div>
 

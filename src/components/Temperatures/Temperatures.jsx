@@ -1,44 +1,77 @@
-import { useState, useEffect } from 'react'
-import Variable from '../Variable'
-import './Temperatures.css'
+import { useState } from 'react';
+import './Temperatures.css';
 
 function Temperatures() {
-  const [celsius, setCelsius] = useState(25)
-  const [fahrenheit, setFahrenheit] = useState(77)
-  const [kelvin, setKelvin] = useState(298.15)
+    const [celsius, setCelsius] = useState(0);
+    const [fahrenheit, setFahrenheit] = useState(32);
 
+    const handleCelsiusChange = (e) => {
+        const c = parseFloat(e.target.value) || 0;
+        setCelsius(c);
+        setFahrenheit((c * 9/5) + 32);
+    };
 
-  useEffect(() => {
-    setFahrenheit((celsius * 9) / 5 + 32)
-    setKelvin(celsius + 273.15)
-  }, [celsius])
+    const handleFahrenheitChange = (e) => {
+        const f = parseFloat(e.target.value) || 0;
+        setFahrenheit(f);
+        setCelsius((f - 32) * 5/9);
+    };
 
-  useEffect(() => {
-    setCelsius(((fahrenheit - 32) * 5) / 9)
-    setKelvin(((fahrenheit - 32) * 5) / 9 + 273.15)
-  }, [fahrenheit])
+    const incrementCelsius = () => {
+        const newC = celsius + 1;
+        setCelsius(newC);
+        setFahrenheit((newC * 9/5) + 32);
+    };
 
-  useEffect(() => {
-    setCelsius(kelvin - 273.15)
-    setFahrenheit(((kelvin - 273.15) * 9) / 5 + 32)
-  }, [kelvin])
+    const decrementCelsius = () => {
+        const newC = celsius - 1;
+        setCelsius(newC);
+        setFahrenheit((newC * 9/5) + 32);
+    };
 
-  return (
-    <div className="temperatures-container">
-      <h3 className="temperatures-title">TEMPERATURES</h3>
-      <h3>
-        <span className="badge bg-primary">{celsius.toFixed(2)}°C</span>{' '}
-        <span className="badge bg-primary">{fahrenheit.toFixed(2)}°F</span>{' '}
-        <span className="badge bg-primary">{kelvin.toFixed(2)}K</span>
-      </h3>
+    const incrementFahrenheit = () => {
+        const newF = fahrenheit + 1;
+        setFahrenheit(newF);
+        setCelsius((newF - 32) * 5/9);
+    };
 
-      <div className="temperatures-variables">
-        <Variable name={'Celsius'} value={celsius} setValue={setCelsius} />
-        <Variable name={'Fahrenheit'} value={fahrenheit} setValue={setFahrenheit} />
-        <Variable name={'Kelvin'} value={kelvin} setValue={setKelvin} />
-      </div>
-    </div>
-  )
+    const decrementFahrenheit = () => {
+        const newF = fahrenheit - 1;
+        setFahrenheit(newF);
+        setCelsius((newF - 32) * 5/9);
+    };
+
+    return (
+        <div className="temperatures-container">
+            <h2 className="temperatures-title">Temperatures Converter</h2>
+            <div className="input-group">
+                <label htmlFor="celsius">Celsius:</label>
+                <div className="input-controls">
+                    <button className="btn btn-danger" onClick={decrementCelsius}>&minus;</button>
+                    <input
+                        type="number"
+                        id="celsius"
+                        value={celsius.toFixed(1)}
+                        onChange={handleCelsiusChange}
+                    />
+                    <button className="btn btn-success" onClick={incrementCelsius}>+</button>
+                </div>
+            </div>
+            <div className="input-group">
+                <label htmlFor="fahrenheit">Fahrenheit:</label>
+                <div className="input-controls">
+                    <button className="btn btn-danger" onClick={decrementFahrenheit}>&minus;</button>
+                    <input
+                        type="number"
+                        id="fahrenheit"
+                        value={fahrenheit.toFixed(1)}
+                        onChange={handleFahrenheitChange}
+                    />
+                    <button className="btn btn-success" onClick={incrementFahrenheit}>+</button>
+                </div>
+            </div>
+        </div>
+    );
 }
 
-export default Temperatures
+export default Temperatures;
